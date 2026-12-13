@@ -1,0 +1,161 @@
+{
+  "info": {
+    "name": "CampusGate Attendance System API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth",
+      "item": [
+        {
+          "name": "Login (Gate Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usernameOrEmail\": \"gateadmin\",\n  \"password\": \"Admin@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login (Faculty)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usernameOrEmail\": \"faculty1\",\n  \"password\": \"Faculty@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login (Student)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usernameOrEmail\": \"student1\",\n  \"password\": \"Student@123\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Gate Security",
+      "item": [
+        {
+          "name": "Gate Entry (STU2026003)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/api/gate/entry",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentCode\": \"STU2026003\",\n  \"remarks\": \"Main Gate Entry\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Gate Exit (STU2026003)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/api/gate/exit",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentCode\": \"STU2026003\",\n  \"remarks\": \"Evening Exit\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Present Students",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/gate/present-students"
+          }
+        },
+        {
+          "name": "Gate History",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/gate/history"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Faculty Attendance",
+      "item": [
+        {
+          "name": "Assigned Classes",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/faculty/classes"
+          }
+        },
+        {
+          "name": "Class Students With Gate Presence",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/faculty/classes/1/students"
+          }
+        },
+        {
+          "name": "Submit Attendance Session",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/api/attendance/sessions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"classId\": 1,\n  \"subjectId\": 1,\n  \"sessionDate\": \"2026-12-09\",\n  \"sessionSlot\": 1,\n  \"durationHours\": 1.00,\n  \"topic\": \"Graphs & BFS\",\n  \"records\": [\n    { \"studentId\": 1, \"status\": \"PRESENT\" },\n    { \"studentId\": 2, \"status\": \"PRESENT\" },\n    { \"studentId\": 3, \"status\": \"ABSENT\" },\n    { \"studentId\": 4, \"status\": \"ABSENT\" }\n  ]\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Student Portal & Reports",
+      "item": [
+        {
+          "name": "Student Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/student/dashboard"
+          }
+        },
+        {
+          "name": "Daily Admin Report",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/reports/daily"
+          }
+        }
+      ]
+    }
+  ]
+}
